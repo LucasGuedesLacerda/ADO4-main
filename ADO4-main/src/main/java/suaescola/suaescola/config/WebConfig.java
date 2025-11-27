@@ -1,0 +1,15 @@
+package suaescola.suaescola.config;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addViewControllers(ViewControllerRegistry registry) {
+        // Redireciona '/' para a área administrativa de cursos
+        registry.addViewController("/").setViewName("redirect:/admin/cursos");
+    }
+}
